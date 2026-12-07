@@ -4,7 +4,7 @@ import { DoctorCard } from "../components/doctor-card";
 import { PageHeader } from "@/app/_components/page-header";
 
 export default async function DoctorSpecialtyPage({ params }) {
-  const { specialty } = params;
+  const { specialty } = await params;
 
   // Redirect to main doctors page if no specialty is provided
   if (!specialty) {

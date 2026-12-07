@@ -7,7 +7,7 @@ import { PageHeader } from "@/app/_components/page-header";
 
 
 export async function generateMetadata({ params }) {
-  const { id } = params;
+  const { id } = await params;
 
   const { doctor } = await getDoctorById(id);
 
@@ -21,7 +21,7 @@ export default async function DoctorProfileLayout({
   children,
   params,
 }) {
-  const { id } = params;
+  const { id } = await params;
   const { doctor } = await getDoctorById(id);
 
   if (!doctor) redirect("/doctors");
